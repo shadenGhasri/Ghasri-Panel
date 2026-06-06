@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پنل راهبری تسهیلات کارمندان</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" />
+</head>
+<body class="light">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-right">
+      <div class="logo">
+        <span class="logo-icon">🏛</span>
+        <span class="logo-text">اندیشه پژوهان پارسی</span>
+      </div>
+    </div>
+    <div class="header-left">
+      <button class="theme-toggle" id="themeToggle" title="تغییر تم">
+        <span id="themeIcon">🌙</span>
+      </button><div class="user-avatar">شادن</div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label">مدیریت تسهیلات</span>
+        </a>
+        <!-- <a href="#" class="nav-item">
+          <span class="nav-icon">👥</span>
+          <span class="nav-label">کارمندان</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">گزارش‌ها</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">تنظیمات</span>
+        </a> -->
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Page Title -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">مدیریت درخواست‌های تسهیلات</h1>
+          <p class="page-subtitle">نظارت و پیگیری درخواست‌های تسهیلات کارمندان</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline" id="exportBtn">📥 خروجی Excel</button>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row" id="statsRow"></div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="جستجو بر اساس نام، کد پرسنلی..." />
+        </div>
+        <div class="filters">
+          <select id="filterAmount">
+            <option value="">همه مبالغ</option>
+            <option value="low">کمتر از ۵۰ میلیون</option>
+            <option value="mid">۵۰ تا ۱۵۰ میلیون</option>
+            <option value="high">بیشتر از ۱۵۰ میلیون</option>
+          </select>
+          <select id="filterType">
+            <option value="">همه انواع</option>
+            <option value="مسکن">مسکن</option>
+            <option value="ازدواج">ازدواج</option>
+            <option value="درمان">درمان</option>
+            <option value="تحصیلی">تحصیلی</option>
+          </select>
+        </div></div>
+
+      <!-- Bulk Action Bar -->
+      <div class="bulk-bar" id="bulkBar">
+        <span id="selectedCount">۰ مورد انتخاب شده</span>
+        <div class="bulk-actions">
+          <button class="btn btn-sm btn-warning" onclick="bulkAction('prev')">↩ بازگشت به مرحله قبل</button>
+          <button class="btn btn-sm btn-success" onclick="bulkAction('next')">← انتقال به مرحله بعد</button>
+          <button class="btn btn-sm btn-danger" onclick="bulkAction('reject')">✕ رد درخواست</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs-wrapper">
+        <div class="tabs" id="tabs"></div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrapper">
+        <table class="data-table" id="dataTable">
+          <thead>
+            <tr>
+              <th class="col-check"><input type="checkbox" id="selectAll" /></th>
+              <th>کد پرسنلی</th>
+              <th>نام و نام‌خانوادگی</th>
+              <th>نوع تسهیلات</th>
+              <th>مبلغ (میلیون ت)</th>
+              <th>تاریخ درخواست</th>
+              <th>عملیات</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table><div class="empty-state" id="emptyState" style="display:none">
+          <span>📭</span>
+          <p>درخواستی یافت نشد</p>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination"></div>
+
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">جزئیات درخواست</h3>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
